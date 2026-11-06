@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/titulo_programar_partido"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/verde_oscuro" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_local" />
+
+        <Spinner
+            android:id="@+id/spLocal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/equipos_prueba" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_visitante" />
+
+        <Spinner
+            android:id="@+id/spVisitante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/equipos_prueba" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_cancha" />
+
+        <Spinner
+            android:id="@+id/spCancha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/canchas" />
+
+        <EditText
+            android:id="@+id/etFecha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/hint_fecha"
+            android:inputType="date" />
+
+        <EditText
+            android:id="@+id/etHora"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_hora"
+            android:inputType="time" />
+
+        <Switch
+            android:id="@+id/swNotificar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:checked="true"
+            android:text="@string/sw_notificar" />
+
+        <Button
+            android:id="@+id/btnProgramar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/btn_programar" />
+    </LinearLayout>
+</ScrollView>
