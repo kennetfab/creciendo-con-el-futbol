@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.udh.creciendofutbol"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.udh.creciendofutbol"

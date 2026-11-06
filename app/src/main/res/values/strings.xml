@@ -1,3 +1,71 @@
 <resources>
-    <string name="app_name">creciendofutbol</string>
+    <string name="app_name">Creciendo con el Futbol</string>
+
+    <!-- Inicio -->
+    <string name="titulo_inicio">Campeonato Creciendo con el Futbol</string>
+    <string name="subtitulo_inicio">Gestión de torneos de la Federacion Peruana De Futbol en Huanuco</string>
+    <string name="btn_ver_equipos">Ver equipos</string>
+    <string name="btn_registrar_equipo">Registrar equipo</string>
+    <string name="btn_programar_partido">Programar partido</string>
+
+    <!-- Menú -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_equipos">Equipos</string>
+    <string name="menu_registrar_equipo">Registrar equipo</string>
+    <string name="menu_programar_partido">Programar partido</string>
+
+    <!-- Registro de equipo -->
+    <string name="titulo_registro_equipo">Registrar equipo</string>
+    <string name="hint_nombre_equipo">Nombre del equipo</string>
+    <string name="hint_delegado">Nombre del delegado</string>
+    <string name="label_categoria">Categoría</string>
+    <string name="label_genero">Genero</string>
+    <string name="rb_masculino">Masculino</string>
+    <string name="rb_femenino">Femenino</string>
+    <string name="chk_reglamento">Acepto el reglamento del campeonato</string>
+    <string name="btn_guardar_equipo">Guardar equipo</string>
+    <string name="msg_equipo_guardado">Equipo registrado (datos de prueba)</string>
+
+    <!-- Programar partido -->
+    <string name="titulo_programar_partido">Programar partido</string>
+    <string name="label_local">Equipo local</string>
+    <string name="label_visitante">Equipo visitante</string>
+    <string name="label_cancha">Cancha</string>
+    <string name="hint_fecha">Fecha (dd/mm/aaaa)</string>
+    <string name="hint_hora">Hora (hh:mm)</string>
+    <string name="sw_notificar">Notificar a los equipos</string>
+    <string name="btn_programar">Programar</string>
+    <string name="msg_partido_programado">Partido programado (datos de prueba)</string>
+    <string name="msg_mismo_equipo">El equipo local y el visitante deben ser distintos</string>
+
+    <!-- Lista y detalle -->
+    <string name="titulo_equipos">Equipos del campeonato</string>
+    <string name="titulo_detalle">Detalle del equipo</string>
+    <string name="label_delegado">Delegado: %1$s</string>
+    <string name="label_categoria_valor">Categoría: %1$s</string>
+    <string name="label_jugadores">Jugadores inscritos: %1$d</string>
+
+    <!-- Validación -->
+    <string name="error_campo_vacio">Este campo es obligatorio</string>
+    <string name="error_reglamento">Debes aceptar el reglamento</string>
+
+    <!-- Datos de listas -->
+    <string-array name="categorias">
+        <item>Sub-15</item>
+        <item>Sub-12</item>
+        <item>Sub-10</item>
+        <item>Sub-8</item>
+    </string-array>
+    <string-array name="equipos_prueba">
+        <item>E.F.F Bernabeu</item>
+        <item>Pavito Tarazona</item>
+        <item>Juventud Pillco</item>
+        <item>Nilfrens Sports</item>
+        <item>Amigos de balan</item>
+    </string-array>
+    <string-array name="canchas">
+        <item>Complejo Deportivo Paucarbamba</item>
+        <item>Campo La Colectora</item>
+        <item>Estadio Heraclio Tapia</item>
+    </string-array>
 </resources>
