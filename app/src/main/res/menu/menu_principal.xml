@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu_inicio" android:title="@string/menu_inicio" />
+    <item android:id="@+id/menu_equipos" android:title="@string/menu_equipos" />
+    <item android:id="@+id/menu_registrar_equipo" android:title="@string/menu_registrar_equipo" />
+    <item android:id="@+id/menu_programar_partido" android:title="@string/menu_programar_partido" />
+</menu>
