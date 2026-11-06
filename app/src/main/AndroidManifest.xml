@@ -17,10 +17,29 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".controller.RegistroEquipoActivity"
+            android:label="@string/titulo_registro_equipo"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.ProgramarPartidoActivity"
+            android:label="@string/titulo_programar_partido"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.EquiposActivity"
+            android:label="@string/titulo_equipos"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.EquipoDetalleActivity"
+            android:label="@string/titulo_detalle"
+            android:parentActivityName=".controller.EquiposActivity" />
     </application>
 
 </manifest>
