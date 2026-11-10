@@ -1,4 +1,4 @@
-# Creciendo con el Fútbol
+# Creciendo con el Futbol
 
 Aplicación móvil Android para la gestión del campeonato amateur "Creciendo con el Fútbol" (Huánuco).
 
