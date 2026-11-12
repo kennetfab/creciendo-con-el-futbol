@@ -34,6 +34,9 @@ public class BaseActivity extends AppCompatActivity {
         } else if (id == R.id.menu_programar_partido) {
             startActivity(new Intent(this, ProgramarPartidoActivity.class));
             return true;
+        } else if (id == R.id.menu_campeonatos) {
+            startActivity(new Intent(this, CampeonatoActivity.class));
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }

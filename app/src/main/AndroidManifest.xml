@@ -40,6 +40,12 @@
             android:name=".controller.EquipoDetalleActivity"
             android:label="@string/titulo_detalle"
             android:parentActivityName=".controller.EquiposActivity" />
+
+        <activity
+            android:name=".controller.CampeonatoActivity"
+            android:label="@string/titulo_campeonato"
+            android:parentActivityName=".controller.MainActivity" />
+
     </application>
 
 </manifest>
