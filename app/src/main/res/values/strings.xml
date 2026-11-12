@@ -68,4 +68,27 @@
         <item>Campo La Colectora</item>
         <item>Estadio Heraclio Tapia</item>
     </string-array>
+
+    <!-- Campeonato -->
+    <string name="menu_campeonatos">Campeonatos</string>
+    <string name="btn_campeonatos">Campeonatos</string>
+    <string name="titulo_campeonato">Crear campeonato</string>
+    <string name="titulo_lista_campeonatos">Campeonatos creados</string>
+    <string name="hint_nombre_campeonato">Nombre del campeonato</string>
+    <string name="hint_fecha_inicio">Fecha de inicio (dd/mm/aaaa)</string>
+    <string name="label_formato">Formato</string>
+    <string name="btn_guardar_campeonato">Guardar campeonato</string>
+    <string name="msg_campeonato_guardado">Campeonato guardado</string>
+    <string name="msg_campeonato_eliminado">Campeonato eliminado</string>
+    <string name="campeonato_detalle">%1$s · %2$s · Inicio: %3$s</string>
+    <string name="dialogo_eliminar_titulo">Eliminar campeonato</string>
+    <string name="dialogo_eliminar_mensaje">¿Eliminar %1$s?</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="btn_cancelar">Cancelar</string>
+
+    <string-array name="formatos">
+        <item>Todos contra todos</item>
+        <item>Eliminación directa</item>
+        <item>Grupos y eliminatoria</item>
+    </string-array>
 </resources>

@@ -44,4 +44,12 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="@string/btn_programar_partido" />
+
+    <Button
+        android:id="@+id/btnCampeonatos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/btn_campeonatos" />
+
 </LinearLayout>
