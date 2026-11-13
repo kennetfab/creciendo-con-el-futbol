@@ -1,4 +1,4 @@
-# Creciendo con el Futbol
+# Creciendo con el Fútbol
 
 Aplicación móvil Android para la gestión del campeonato amateur "Creciendo con el Fútbol" (Huánuco).
 
@@ -8,8 +8,8 @@ Aplicación móvil Android para la gestión del campeonato amateur "Creciendo co
 
 ## Descripción
 
-El campeonato se organiza hoy en papel, WhatsApp o Excel, lo que genera errores en la 
-tabla de posiciones, cruces de cancha y reclamos. La aplicación permite registrar equipos 
+El campeonato se organiza hoy en papel, WhatsApp o Excel, lo que genera errores en la
+tabla de posiciones, cruces de cancha y reclamos. La aplicación permite registrar equipos
 y jugadores, programar partidos, anotar resultados y consultar la tabla de posiciones.
 
 ## Tecnologías
@@ -18,13 +18,17 @@ y jugadores, programar partidos, anotar resultados y consultar la tabla de posic
 - Android Studio
 - Android SDK (minSdk 26, Android 8.0 o superior)
 - Material Components
+- Room (base de datos local SQLite)
 - Arquitectura MVC (paquetes `model`, `view` y `controller`)
 
 ## Estructura del proyecto
+
+```
 app/src/main/java/com/udh/creciendofutbol/
-├── model/ Clases del dominio y datos de ejemplo
-├── view/ Adapters del RecyclerView
-└── controller/ Activities: eventos y navegación
+├── model/       Entidades (Campeonato, Equipo), DAO y base de datos Room
+├── view/        Adapters del RecyclerView
+└── controller/  Activities: eventos, validaciones y navegación
+```
 
 ## Instalación y ejecución
 
@@ -33,20 +37,23 @@ app/src/main/java/com/udh/creciendofutbol/
 3. Elegir un emulador o un celular con depuración USB.
 4. Pulsar **Run**.
 
-## Módulos terminados (Hito 1)
+## Módulos terminados (Hito 2: avance 30 %)
 
-- Pantalla de inicio con navegación
-- Formulario de registro de equipo con validación
-- Formulario para programar partido con validación
-- Lista de equipos (RecyclerView) y detalle con `putExtra`
-- Menú de opciones para moverse entre pantallas
+| N.º | Módulo | Peso |
+|---|---|---|
+| 1 | Inicio y menú de navegación | 5 % |
+| 2 | Campeonatos (registrar, listar y eliminar con Room) | 10 % |
+| 3 | Registro de equipos (validación y Room) | 10 % |
+| 4 | Lista (RecyclerView) y detalle de equipos | 5 % |
+
+El detalle del cálculo está en `PLAN_DE_AVANCE.docx` y el trabajo diario en `BITACORA.docx`.
 
 ## Capturas
 
-| Inicio | Registro de equipo | Programar partido |
+| Inicio | Registro de equipo | Lista de equipos |
 |---|---|---|
-| ![Inicio](evidencias/capturas/01_inicio.png) | ![Registro](evidencias/capturas/02_registro_equipo.png) | ![Partido](evidencias/capturas/03_programar_partido.png) |
+| ![Inicio](evidencias/capturas/01_inicio.png) | ![Registro](evidencias/capturas/02_registro_equipo.png) | ![Lista](evidencias/capturas/04_lista_equipos.png) |
 
-| Lista de equipos | Detalle | Menú |
-|---|---|---|
-| ![Lista](evidencias/capturas/04_lista_equipos.png) | ![Detalle](evidencias/capturas/05_detalle_equipo.png) | ![Menú](evidencias/capturas/06_menu_desplegado.png) |
+| Detalle | Menú | Campeonato | Equipos |
+|---|---|---|---|
+| ![Detalle](evidencias/capturas/05_detalle_equipo.png) | ![Menú](evidencias/capturas/06_menu_desplegado.png) | ![Campeonato](evidencias/capturas/07_campeonato.png) | ![Equipos](evidencias/capturas/08_equipos.png) |
