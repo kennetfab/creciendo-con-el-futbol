@@ -8,17 +8,23 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.udh.creciendofutbol.R;
+import com.udh.creciendofutbol.model.AppDatabase;
+import com.udh.creciendofutbol.model.Equipo;
+import com.udh.creciendofutbol.model.EquipoDao;
 
 public class RegistroEquipoActivity extends BaseActivity {
 
     private EditText etNombreEquipo, etNombreDelegado;
     private Spinner spCategoria;
     private CheckBox chkReglamento;
+    private EquipoDao dao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro_equipo);
+
+        dao = AppDatabase.obtener(this).equipoDao();
 
         etNombreEquipo = findViewById(R.id.etNombreEquipo);
         etNombreDelegado = findViewById(R.id.etNombreDelegado);
@@ -46,7 +52,10 @@ public class RegistroEquipoActivity extends BaseActivity {
             return;
         }
 
-        // Todavía no se guarda en ninguna parte (Hito 1)
+        Equipo equipo = new Equipo(nombre, delegado,
+                spCategoria.getSelectedItem().toString(), 0);
+        dao.insertar(equipo);
+
         Toast.makeText(this, R.string.msg_equipo_guardado, Toast.LENGTH_SHORT).show();
         etNombreEquipo.setText("");
         etNombreDelegado.setText("");

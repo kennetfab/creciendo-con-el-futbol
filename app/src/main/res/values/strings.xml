@@ -24,7 +24,7 @@
     <string name="rb_femenino">Femenino</string>
     <string name="chk_reglamento">Acepto el reglamento del campeonato</string>
     <string name="btn_guardar_equipo">Guardar equipo</string>
-    <string name="msg_equipo_guardado">Equipo registrado (datos de prueba)</string>
+    <string name="msg_equipo_guardado">Equipo registrado</string>
 
     <!-- Programar partido -->
     <string name="titulo_programar_partido">Programar partido</string>

@@ -7,25 +7,38 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.udh.creciendofutbol.R;
+import com.udh.creciendofutbol.model.AppDatabase;
 import com.udh.creciendofutbol.model.Equipo;
 import com.udh.creciendofutbol.model.EquipoData;
+import com.udh.creciendofutbol.model.EquipoDao;
 import com.udh.creciendofutbol.view.EquipoAdapter;
 
-import java.util.List;
-
 public class EquiposActivity extends BaseActivity {
+
+    private RecyclerView rvEquipos;
+    private EquipoDao dao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_equipos);
 
-        RecyclerView rvEquipos = findViewById(R.id.rvEquipos);
+        dao = AppDatabase.obtener(this).equipoDao();
+
+        rvEquipos = findViewById(R.id.rvEquipos);
         rvEquipos.setLayoutManager(new LinearLayoutManager(this));
 
-        List<Equipo> equipos = EquipoData.obtenerEquipos();
-        EquipoAdapter adapter = new EquipoAdapter(equipos, this::abrirDetalle);
-        rvEquipos.setAdapter(adapter);
+        if (dao.contar() == 0) {
+            for (Equipo e : EquipoData.obtenerEquipos()) {
+                dao.insertar(e);
+            }
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        rvEquipos.setAdapter(new EquipoAdapter(dao.obtenerTodos(), this::abrirDetalle));
     }
 
     private void abrirDetalle(Equipo equipo) {
