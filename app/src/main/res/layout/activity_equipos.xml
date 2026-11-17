@@ -14,6 +14,15 @@
         android:textStyle="bold"
         android:textColor="@color/verde_oscuro" />
 
+    <TextView
+        android:id="@+id/tvEquiposVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="@string/msg_sin_equipos"
+        android:textColor="@color/texto_secundario"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvEquipos"
         android:layout_width="match_parent"
