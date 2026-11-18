@@ -48,6 +48,7 @@
         android:id="@+id/etFechaInicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:hint="@string/hint_fecha_inicio"
         android:inputType="date" />
 
@@ -58,6 +59,13 @@
         android:layout_marginTop="12dp"
         android:text="@string/btn_guardar_campeonato" />
 
+    <Button
+        android:id="@+id/btnCancelarEdicionCampeonato"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_cancelar"
+        android:visibility="gone" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -67,6 +75,15 @@
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="@color/verde_oscuro" />
+
+    <TextView
+        android:id="@+id/tvCampeonatosVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:gravity="center"
+        android:text="@string/msg_sin_campeonatos"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCampeonatos"

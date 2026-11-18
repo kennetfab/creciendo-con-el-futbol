@@ -1,9 +1,11 @@
 package com.udh.creciendofutbol.controller;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -13,61 +15,105 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.udh.creciendofutbol.R;
 import com.udh.creciendofutbol.model.AppDatabase;
 import com.udh.creciendofutbol.model.Campeonato;
-import com.udh.creciendofutbol.model.CampeonatoDao;
+import com.udh.creciendofutbol.service.CampeonatoService;
+import com.udh.creciendofutbol.service.Resultado;
 import com.udh.creciendofutbol.view.CampeonatoAdapter;
+
+import java.util.List;
 
 public class CampeonatoActivity extends BaseActivity {
 
     private EditText etNombre, etFecha;
     private Spinner spCategoria, spFormato;
+    private Button btnGuardar, btnCancelar;
+    private RecyclerView rv;
+    private TextView tvVacio;
     private CampeonatoAdapter adapter;
-    private CampeonatoDao dao;
+    private CampeonatoService service;
+
+    // null = modo registrar; con valor = modo editar ese campeonato
+    private Integer idEnEdicion = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_campeonato);
 
-        dao = AppDatabase.obtener(this).campeonatoDao();
+        service = new CampeonatoService(AppDatabase.obtener(this).campeonatoDao());
 
         etNombre = findViewById(R.id.etNombreCampeonato);
         etFecha = findViewById(R.id.etFechaInicio);
         spCategoria = findViewById(R.id.spCategoriaCampeonato);
         spFormato = findViewById(R.id.spFormatoCampeonato);
-        Button btnGuardar = findViewById(R.id.btnGuardarCampeonato);
+        btnGuardar = findViewById(R.id.btnGuardarCampeonato);
+        btnCancelar = findViewById(R.id.btnCancelarEdicionCampeonato);
+        tvVacio = findViewById(R.id.tvCampeonatosVacio);
 
-        RecyclerView rv = findViewById(R.id.rvCampeonatos);
+        rv = findViewById(R.id.rvCampeonatos);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new CampeonatoAdapter(dao.obtenerTodos(), this::confirmarEliminar);
+        adapter = new CampeonatoAdapter(service.listar(), this::mostrarOpciones);
         rv.setAdapter(adapter);
 
-        btnGuardar.setOnClickListener(v -> validarYGuardar());
+        btnGuardar.setOnClickListener(v -> guardar());
+        btnCancelar.setOnClickListener(v -> salirDeEdicion());
+
+        mostrarListaOVacio(service.listar());
     }
 
-    private void validarYGuardar() {
+    private void guardar() {
         String nombre = etNombre.getText().toString().trim();
         String fecha = etFecha.getText().toString().trim();
+        String categoria = spCategoria.getSelectedItem().toString();
+        String formato = spFormato.getSelectedItem().toString();
 
-        if (nombre.isEmpty()) {
-            etNombre.setError(getString(R.string.error_campo_vacio));
+        boolean editando = idEnEdicion != null;
+        Resultado r = editando
+                ? service.actualizar(idEnEdicion, nombre, categoria, formato, fecha)
+                : service.registrar(nombre, categoria, formato, fecha);
+
+        if (!r.esOk()) {
+            Toast.makeText(this, r.getMensaje(), Toast.LENGTH_LONG).show();
             return;
         }
-        if (fecha.isEmpty()) {
-            etFecha.setError(getString(R.string.error_campo_vacio));
-            return;
-        }
 
-        Campeonato campeonato = new Campeonato(
-                nombre,
-                spCategoria.getSelectedItem().toString(),
-                spFormato.getSelectedItem().toString(),
-                fecha);
-        dao.insertar(campeonato);
+        Toast.makeText(this,
+                editando ? R.string.msg_campeonato_actualizado : R.string.msg_campeonato_guardado,
+                Toast.LENGTH_SHORT).show();
+        salirDeEdicion();
+        refrescar();
+    }
 
-        adapter.actualizar(dao.obtenerTodos());
+    private void mostrarOpciones(Campeonato campeonato) {
+        String[] opciones = {getString(R.string.btn_editar), getString(R.string.btn_eliminar)};
+        new AlertDialog.Builder(this)
+                .setTitle(campeonato.getNombre())
+                .setItems(opciones, (d, which) -> {
+                    if (which == 0) {
+                        iniciarEdicion(campeonato);
+                    } else {
+                        confirmarEliminar(campeonato);
+                    }
+                })
+                .show();
+    }
+
+    private void iniciarEdicion(Campeonato c) {
+        idEnEdicion = c.getId();
+        etNombre.setText(c.getNombre());
+        etFecha.setText(c.getFechaInicio());
+        seleccionar(spCategoria, c.getCategoria());
+        seleccionar(spFormato, c.getFormato());
+        btnGuardar.setText(R.string.btn_actualizar_campeonato);
+        btnCancelar.setVisibility(View.VISIBLE);
+    }
+
+    private void salirDeEdicion() {
+        idEnEdicion = null;
         etNombre.setText("");
         etFecha.setText("");
-        Toast.makeText(this, R.string.msg_campeonato_guardado, Toast.LENGTH_SHORT).show();
+        etNombre.setError(null);
+        btnGuardar.setText(R.string.btn_guardar_campeonato);
+        btnCancelar.setVisibility(View.GONE);
     }
 
     private void confirmarEliminar(Campeonato campeonato) {
@@ -75,12 +121,36 @@ public class CampeonatoActivity extends BaseActivity {
                 .setTitle(R.string.dialogo_eliminar_titulo)
                 .setMessage(getString(R.string.dialogo_eliminar_mensaje, campeonato.getNombre()))
                 .setPositiveButton(R.string.btn_eliminar, (d, w) -> {
-                    dao.eliminar(campeonato);
-                    adapter.actualizar(dao.obtenerTodos());
+                    service.eliminar(campeonato);
+                    if (idEnEdicion != null && idEnEdicion == campeonato.getId()) {
+                        salirDeEdicion();
+                    }
+                    refrescar();
                     Toast.makeText(this, R.string.msg_campeonato_eliminado,
                             Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(R.string.btn_cancelar, null)
                 .show();
+    }
+
+    private void refrescar() {
+        List<Campeonato> lista = service.listar();
+        adapter.actualizar(lista);
+        mostrarListaOVacio(lista);
+    }
+
+    private void mostrarListaOVacio(List<Campeonato> lista) {
+        boolean vacia = lista.isEmpty();
+        tvVacio.setVisibility(vacia ? View.VISIBLE : View.GONE);
+        rv.setVisibility(vacia ? View.GONE : View.VISIBLE);
+    }
+
+    private void seleccionar(Spinner spinner, String valor) {
+        for (int i = 0; i < spinner.getCount(); i++) {
+            if (spinner.getItemAtPosition(i).toString().equals(valor)) {
+                spinner.setSelection(i);
+                return;
+            }
+        }
     }
 }
