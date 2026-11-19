@@ -40,6 +40,12 @@ public class BaseActivity extends AppCompatActivity {
         } else if (id == R.id.menu_canchas) {
             startActivity(new Intent(this, CanchasActivity.class));
             return true;
+        } else if (id == R.id.menu_resultados) {
+            startActivity(new Intent(this, ResultadosActivity.class));
+            return true;
+        } else if (id == R.id.menu_tabla) {
+            startActivity(new Intent(this, TablaPosicionesActivity.class));
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }
