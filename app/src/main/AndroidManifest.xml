@@ -51,6 +51,10 @@
             android:exported="false"
             android:label="@string/titulo_jugadores"
             android:parentActivityName=".controller.EquipoDetalleActivity" />
+        <activity
+            android:name=".controller.CanchasActivity"
+            android:label="@string/titulo_canchas"
+            android:parentActivityName=".controller.MainActivity" />
 
     </application>
 

@@ -17,6 +17,7 @@ public class MainActivity extends BaseActivity {
         Button btnRegistrarEquipo = findViewById(R.id.btnRegistrarEquipo);
         Button btnProgramarPartido = findViewById(R.id.btnProgramarPartido);
         Button btnCampeonatos = findViewById(R.id.btnCampeonatos);
+        Button btnCanchas = findViewById(R.id.btnCanchas);
 
         btnVerEquipos.setOnClickListener(v ->
                 startActivity(new Intent(this, EquiposActivity.class)));
@@ -26,5 +27,7 @@ public class MainActivity extends BaseActivity {
                 startActivity(new Intent(this, ProgramarPartidoActivity.class)));
         btnCampeonatos.setOnClickListener(v ->
                 startActivity(new Intent(this, CampeonatoActivity.class)));
+        btnCanchas.setOnClickListener(v ->
+                startActivity(new Intent(this, CanchasActivity.class)));
     }
 }
