@@ -75,10 +75,10 @@
     <string name="titulo_campeonato">Crear campeonato</string>
     <string name="titulo_lista_campeonatos">Campeonatos creados</string>
     <string name="hint_nombre_campeonato">Nombre del campeonato</string>
-    <string name="hint_fecha_inicio">Fecha de inicio (dd/mm/aaaa)</string>
+    <string name="hint_fecha_inicio">Fecha de inicio (dd/MM/aaaa)</string>
     <string name="label_formato">Formato</string>
     <string name="btn_guardar_campeonato">Guardar campeonato</string>
-    <string name="msg_campeonato_guardado">Campeonato guardado</string>
+    <string name="msg_campeonato_guardado">Campeonato registrado</string>
     <string name="msg_campeonato_eliminado">Campeonato eliminado</string>
     <string name="campeonato_detalle">%1$s · %2$s · Inicio: %3$s</string>
     <string name="dialogo_eliminar_titulo">Eliminar campeonato</string>
@@ -197,5 +197,9 @@
     <string name="col_gc">GC</string>
     <string name="col_dg">DG</string>
     <string name="col_pts">Pts</string>
+    <!-- CRUD campeonato -->
+    <string name="btn_actualizar_campeonato">Actualizar campeonato</string>
+    <string name="msg_campeonato_actualizado">Campeonato actualizado</string>
+    <string name="msg_sin_campeonatos">Aún no hay campeonatos registrados</string>
 
 </resources>
