@@ -37,6 +37,9 @@ public class BaseActivity extends AppCompatActivity {
         } else if (id == R.id.menu_campeonatos) {
             startActivity(new Intent(this, CampeonatoActivity.class));
             return true;
+        } else if (id == R.id.menu_canchas) {
+            startActivity(new Intent(this, CanchasActivity.class));
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }

@@ -129,4 +129,30 @@
         <item>Delantero</item>
     </string-array>
 
+    <!-- Canchas -->
+    <string name="menu_canchas">Canchas</string>
+    <string name="btn_canchas">Canchas</string>
+    <string name="titulo_canchas">Canchas</string>
+    <string name="titulo_lista_canchas">Canchas registradas</string>
+    <string name="hint_nombre_cancha">Nombre de la cancha</string>
+    <string name="hint_direccion_cancha">Dirección</string>
+    <string name="hint_capacidad">Capacidad (10 a 5000)</string>
+    <string name="label_tipo_cancha">Tipo de cancha</string>
+    <string name="btn_guardar_cancha">Guardar cancha</string>
+    <string name="btn_actualizar_cancha">Actualizar cancha</string>
+    <string name="msg_cancha_guardada">Cancha registrada</string>
+    <string name="msg_cancha_actualizada">Cancha actualizada</string>
+    <string name="msg_cancha_eliminada">Cancha eliminada</string>
+    <string name="msg_sin_canchas">Aún no hay canchas registradas</string>
+    <string name="dialogo_eliminar_cancha_titulo">Eliminar cancha</string>
+    <string name="dialogo_eliminar_cancha_mensaje">¿Eliminar la cancha %1$s?</string>
+    <string name="cancha_linea2">%1$s · Capacidad: %2$d</string>
+
+    <string-array name="tipos_cancha">
+        <item>Césped natural</item>
+        <item>Césped sintético</item>
+        <item>Loza deportiva</item>
+        <item>Tierra</item>
+    </string-array>
+
 </resources>

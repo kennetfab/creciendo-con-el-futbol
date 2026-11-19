@@ -6,7 +6,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {Campeonato.class, Equipo.class, Jugador.class}, version = 3, exportSchema = false)
+@Database(entities = {Campeonato.class, Equipo.class, Jugador.class, Cancha.class}, version = 4, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static AppDatabase instancia;
@@ -16,6 +16,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract EquipoDao equipoDao();
 
     public abstract JugadorDao jugadorDao();
+
+    public abstract CanchaDao canchaDao();
 
     public static synchronized AppDatabase obtener(Context contexto) {
         if (instancia == null) {
