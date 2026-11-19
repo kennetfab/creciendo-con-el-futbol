@@ -31,4 +31,7 @@ public interface EquipoDao {
 
     @Query("SELECT COUNT(*) FROM equipo")
     int contar();
+
+    @Query("UPDATE equipo SET jugadores = :cantidad WHERE id = :id")
+    void actualizarJugadores(int id, int cantidad);
 }

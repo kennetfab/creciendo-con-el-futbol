@@ -46,6 +46,12 @@
             android:label="@string/titulo_campeonato"
             android:parentActivityName=".controller.MainActivity" />
 
+        <activity
+            android:name=".controller.JugadoresActivity"
+            android:exported="false"
+            android:label="@string/titulo_jugadores"
+            android:parentActivityName=".controller.EquipoDetalleActivity" />
+
     </application>
 
 </manifest>

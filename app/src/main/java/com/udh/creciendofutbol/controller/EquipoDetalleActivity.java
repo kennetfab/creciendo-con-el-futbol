@@ -39,6 +39,13 @@ public class EquipoDetalleActivity extends BaseActivity {
             startActivity(intent);
         });
         btnEliminar.setOnClickListener(v -> confirmarEliminar());
+        findViewById(R.id.btnVerJugadores).setOnClickListener(v -> {
+            android.content.Intent i =
+                    new android.content.Intent(this, JugadoresActivity.class);
+            i.putExtra(JugadoresActivity.EXTRA_EQUIPO_ID,
+                    getIntent().getIntExtra(EXTRA_ID, -1));
+            startActivity(i);
+        });
     }
 
     @Override
