@@ -57,6 +57,9 @@ public class JugadorService {
             return Resultado.error("El jugador ya no existe");
         }
         Equipo equipo = equipoDao.obtenerPorId(actual.getEquipoId());
+        if (equipo == null) {
+            return Resultado.error("El equipo ya no existe");
+        }
         Integer dorsal = entero(dorsalTxt);
         Integer edad = entero(edadTxt);
         if (dorsal == null) {
