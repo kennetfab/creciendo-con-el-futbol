@@ -14,6 +14,9 @@ public class Partido {
     private String fecha;   // dd/MM/yyyy
     private String hora;    // HH:mm
     private boolean notificar;
+    private boolean jugado;
+    private int golesLocal;
+    private int golesVisitante;
 
     public Partido(String local, String visitante, String cancha,
                    String fecha, String hora, boolean notificar) {
@@ -33,4 +36,10 @@ public class Partido {
     public String getFecha() { return fecha; }
     public String getHora() { return hora; }
     public boolean isNotificar() { return notificar; }
+    public boolean isJugado() { return jugado; }
+    public void setJugado(boolean jugado) { this.jugado = jugado; }
+    public int getGolesLocal() { return golesLocal; }
+    public void setGolesLocal(int golesLocal) { this.golesLocal = golesLocal; }
+    public int getGolesVisitante() { return golesVisitante; }
+    public void setGolesVisitante(int golesVisitante) { this.golesVisitante = golesVisitante; }
 }

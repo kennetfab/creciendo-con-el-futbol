@@ -1,62 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvTituloInicio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/titulo_inicio"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/verde_oscuro"
-        android:gravity="center" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="32dp"
-        android:text="@string/subtitulo_inicio"
-        android:textColor="@color/texto_secundario" />
-
-    <Button
-        android:id="@+id/btnVerEquipos"
+    <LinearLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/btn_ver_equipos" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
 
-    <Button
-        android:id="@+id/btnRegistrarEquipo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/btn_registrar_equipo" />
+        <TextView
+            android:id="@+id/tvTituloInicio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/titulo_inicio"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/verde_oscuro"
+            android:gravity="center" />
 
-    <Button
-        android:id="@+id/btnProgramarPartido"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/btn_programar_partido" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="32dp"
+            android:text="@string/subtitulo_inicio"
+            android:textColor="@color/texto_secundario" />
 
-    <Button
-        android:id="@+id/btnCampeonatos"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/btn_campeonatos" />
+        <Button
+            android:id="@+id/btnVerEquipos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_ver_equipos" />
 
-    <Button
-        android:id="@+id/btnCanchas"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/btn_canchas" />
+        <Button
+            android:id="@+id/btnRegistrarEquipo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_registrar_equipo" />
 
-</LinearLayout>
+        <Button
+            android:id="@+id/btnProgramarPartido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_programar_partido" />
+
+        <Button
+            android:id="@+id/btnCampeonatos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_campeonatos" />
+
+        <Button
+            android:id="@+id/btnCanchas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_canchas" />
+
+        <Button
+            android:id="@+id/btnResultados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_resultados" />
+
+        <Button
+            android:id="@+id/btnTabla"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_tabla" />
+
+    </LinearLayout>
+</ScrollView>

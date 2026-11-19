@@ -6,4 +6,6 @@
     <item android:id="@+id/menu_programar_partido" android:title="@string/menu_programar_partido" />
     <item android:id="@+id/menu_campeonatos" android:title="@string/menu_campeonatos" />
     <item android:id="@+id/menu_canchas" android:title="@string/menu_canchas" />
+    <item android:id="@+id/menu_resultados" android:title="@string/menu_resultados" />
+    <item android:id="@+id/menu_tabla" android:title="@string/menu_tabla" />
 </menu>

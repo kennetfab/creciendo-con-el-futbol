@@ -166,4 +166,36 @@
     <string name="partido_linea2">%1$s · %2$s</string>
     <string name="partido_linea3">Cancha: %1$s</string>
 
+    <!-- Resultados -->
+    <string name="menu_resultados">Resultados</string>
+    <string name="btn_resultados">Resultados</string>
+    <string name="titulo_resultados">Resultados</string>
+    <string name="ayuda_resultados">Mantén presionado un partido para registrar o corregir su resultado</string>
+    <string name="msg_sin_partidos_resultados">Aún no hay partidos programados. Programa uno primero.</string>
+    <string name="resultado_linea1">%1$s %2$d - %3$d %4$s</string>
+    <string name="estado_pendiente">Estado: Pendiente</string>
+    <string name="estado_finalizado">Estado: Finalizado</string>
+    <string name="titulo_dialogo_resultado">Registrar resultado</string>
+    <string name="label_goles_de">Goles de %1$s</string>
+    <string name="btn_guardar_resultado">Guardar</string>
+    <string name="btn_quitar_resultado">Quitar resultado</string>
+    <string name="msg_resultado_guardado">Resultado guardado</string>
+    <string name="msg_resultado_quitado">Resultado quitado</string>
+
+    <!-- Tabla de posiciones -->
+    <string name="menu_tabla">Tabla de posiciones</string>
+    <string name="btn_tabla">Tabla de posiciones</string>
+    <string name="titulo_tabla">Tabla de posiciones</string>
+    <string name="msg_sin_posiciones">Aún no hay equipos registrados</string>
+    <string name="leyenda_tabla">PJ jugados · PG ganados · PE empatados · PP perdidos · GF/GC goles a favor/en contra · DG diferencia · Pts puntos (victoria 3, empate 1)</string>
+    <string name="col_equipo">Equipo</string>
+    <string name="col_pj">PJ</string>
+    <string name="col_pg">PG</string>
+    <string name="col_pe">PE</string>
+    <string name="col_pp">PP</string>
+    <string name="col_gf">GF</string>
+    <string name="col_gc">GC</string>
+    <string name="col_dg">DG</string>
+    <string name="col_pts">Pts</string>
+
 </resources>

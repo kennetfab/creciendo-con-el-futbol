@@ -18,6 +18,8 @@ public class MainActivity extends BaseActivity {
         Button btnProgramarPartido = findViewById(R.id.btnProgramarPartido);
         Button btnCampeonatos = findViewById(R.id.btnCampeonatos);
         Button btnCanchas = findViewById(R.id.btnCanchas);
+        Button btnResultados = findViewById(R.id.btnResultados);
+        Button btnTabla = findViewById(R.id.btnTabla);
 
         btnVerEquipos.setOnClickListener(v ->
                 startActivity(new Intent(this, EquiposActivity.class)));
@@ -29,5 +31,9 @@ public class MainActivity extends BaseActivity {
                 startActivity(new Intent(this, CampeonatoActivity.class)));
         btnCanchas.setOnClickListener(v ->
                 startActivity(new Intent(this, CanchasActivity.class)));
+        btnResultados.setOnClickListener(v ->
+                startActivity(new Intent(this, ResultadosActivity.class)));
+        btnTabla.setOnClickListener(v ->
+                startActivity(new Intent(this, TablaPosicionesActivity.class)));
     }
 }
