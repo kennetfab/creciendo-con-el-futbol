@@ -102,4 +102,30 @@
     <string name="dialogo_eliminar_equipo_mensaje">¿Eliminar el equipo %1$s?</string>
     <string name="msg_sin_equipos">No hay equipos registrados. Usa el menú para registrar uno.</string>
 
+    <!-- Jugadores -->
+    <string name="btn_ver_jugadores">Ver jugadores</string>
+    <string name="titulo_jugadores_de">Jugadores de %1$s</string>
+    <string name="titulo_lista_jugadores">Plantel</string>
+    <string name="hint_nombre_jugador">Nombre del jugador</string>
+    <string name="hint_dorsal">Dorsal (1 a 99)</string>
+    <string name="hint_edad">Edad</string>
+    <string name="label_posicion">Posición</string>
+    <string name="btn_guardar_jugador">Guardar jugador</string>
+    <string name="btn_actualizar_jugador">Actualizar jugador</string>
+    <string name="msg_jugador_guardado">Jugador registrado</string>
+    <string name="msg_jugador_actualizado">Jugador actualizado</string>
+    <string name="msg_jugador_eliminado">Jugador eliminado</string>
+    <string name="msg_sin_jugadores">Este equipo aún no tiene jugadores</string>
+    <string name="dialogo_eliminar_jugador_titulo">Eliminar jugador</string>
+    <string name="dialogo_eliminar_jugador_mensaje">¿Eliminar a %1$s?</string>
+    <string name="jugador_linea1">#%1$d  %2$s</string>
+    <string name="jugador_linea2">%1$s · %2$d años</string>
+
+    <string-array name="posiciones">
+        <item>Arquero</item>
+        <item>Defensa</item>
+        <item>Mediocampista</item>
+        <item>Delantero</item>
+    </string-array>
+
 </resources>
