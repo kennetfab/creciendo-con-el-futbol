@@ -35,7 +35,7 @@
     <string name="hint_hora">Hora (hh:mm)</string>
     <string name="sw_notificar">Notificar a los equipos</string>
     <string name="btn_programar">Programar</string>
-    <string name="msg_partido_programado">Partido programado (datos de prueba)</string>
+    <string name="msg_partido_programado">Partido programado</string>
     <string name="msg_mismo_equipo">El equipo local y el visitante deben ser distintos</string>
 
     <!-- Lista y detalle -->
@@ -154,5 +154,16 @@
         <item>Loza deportiva</item>
         <item>Tierra</item>
     </string-array>
+
+    <!-- Partidos -->
+    <string name="titulo_lista_partidos">Partidos programados</string>
+    <string name="msg_sin_partidos">Aún no hay partidos programados</string>
+    <string name="msg_partido_eliminado">Partido eliminado</string>
+    <string name="msg_faltan_datos_partido">Registra al menos dos equipos y una cancha para programar partidos</string>
+    <string name="dialogo_eliminar_partido_titulo">Eliminar partido</string>
+    <string name="dialogo_eliminar_partido_mensaje">¿Eliminar el partido %1$s vs %2$s?</string>
+    <string name="partido_linea1">%1$s vs %2$s</string>
+    <string name="partido_linea2">%1$s · %2$s</string>
+    <string name="partido_linea3">Cancha: %1$s</string>
 
 </resources>
