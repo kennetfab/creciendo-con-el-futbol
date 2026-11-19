@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_canchas"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/verde_oscuro" />
+
+    <EditText
+        android:id="@+id/etNombreCancha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_nombre_cancha"
+        android:inputType="textCapWords" />
+
+    <EditText
+        android:id="@+id/etDireccionCancha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_direccion_cancha"
+        android:inputType="textCapSentences" />
+
+    <EditText
+        android:id="@+id/etCapacidad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_capacidad"
+        android:inputType="number" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/label_tipo_cancha" />
+
+    <Spinner
+        android:id="@+id/spTipoCancha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/tipos_cancha" />
+
+    <Button
+        android:id="@+id/btnGuardarCancha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/btn_guardar_cancha" />
+
+    <Button
+        android:id="@+id/btnCancelarEdicionCancha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/btn_cancelar"
+        android:visibility="gone" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/titulo_lista_canchas"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/verde_oscuro" />
+
+    <TextView
+        android:id="@+id/tvCanchasVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:gravity="center"
+        android:text="@string/msg_sin_canchas"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCanchas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
