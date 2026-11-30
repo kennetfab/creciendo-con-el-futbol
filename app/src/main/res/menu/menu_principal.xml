@@ -7,5 +7,9 @@
     <item android:id="@+id/menu_campeonatos" android:title="@string/menu_campeonatos" />
     <item android:id="@+id/menu_canchas" android:title="@string/menu_canchas" />
     <item android:id="@+id/menu_resultados" android:title="@string/menu_resultados" />
+    <item android:id="@+id/menu_eventos" android:title="@string/menu_eventos" />
     <item android:id="@+id/menu_tabla" android:title="@string/menu_tabla" />
+    <item android:id="@+id/menu_estadisticas" android:title="@string/menu_estadisticas" />
+    <item android:id="@+id/menu_sanciones" android:title="@string/menu_sanciones" />
+    <item android:id="@+id/menu_cerrar_sesion" android:title="@string/menu_cerrar_sesion" />
 </menu>
