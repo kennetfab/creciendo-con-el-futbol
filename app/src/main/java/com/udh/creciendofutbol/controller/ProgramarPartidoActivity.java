@@ -1,5 +1,8 @@
 package com.udh.creciendofutbol.controller;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -59,6 +62,15 @@ public class ProgramarPartidoActivity extends BaseActivity {
         adapter = new PartidoAdapter(lista, this::confirmarEliminar);
         rv.setAdapter(adapter);
 
+        if (Build.VERSION.SDK_INT >= 33) {
+            swNotificar.setOnCheckedChangeListener((b, marcado) -> {
+                if (marcado && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
+                }
+            });
+        }
+
         btnProgramar.setOnClickListener(v -> programar());
         mostrarListaOVacio(lista);
     }
@@ -89,19 +101,22 @@ public class ProgramarPartidoActivity extends BaseActivity {
     }
 
     private void programar() {
-        Resultado r = service.registrar(
-                seleccionado(spLocal),
-                seleccionado(spVisitante),
-                seleccionado(spCancha),
-                etFecha.getText().toString(),
-                etHora.getText().toString(),
-                swNotificar.isChecked());
+        String local = seleccionado(spLocal);
+        String visitante = seleccionado(spVisitante);
+        String cancha = seleccionado(spCancha);
+        String fecha = etFecha.getText().toString();
+        String hora = etHora.getText().toString();
+        boolean notificar = swNotificar.isChecked();
 
+        Resultado r = service.registrar(local, visitante, cancha, fecha, hora, notificar);
         if (!r.esOk()) {
             Toast.makeText(this, r.getMensaje(), Toast.LENGTH_LONG).show();
             return;
         }
         Toast.makeText(this, R.string.msg_partido_programado, Toast.LENGTH_SHORT).show();
+        if (notificar) {
+            Notificador.avisarPartido(this, local, visitante, fecha.trim(), hora.trim());
+        }
         etFecha.setText("");
         etHora.setText("");
         swNotificar.setChecked(false);
