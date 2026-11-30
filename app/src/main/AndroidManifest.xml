@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,14 +14,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Creciendofutbol"
         tools:targetApi="31">
+
         <activity
-            android:name=".controller.MainActivity"
-            android:exported="true">
+            android:name=".controller.LoginActivity"
+            android:exported="true"
+            android:label="@string/titulo_login">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".controller.ConsultaPublicaActivity"
+            android:label="@string/titulo_consulta_publica"
+            android:parentActivityName=".controller.LoginActivity" />
+
+        <activity
+            android:name=".controller.MainActivity"
+            android:exported="false" />
 
         <activity
             android:name=".controller.RegistroEquipoActivity"
@@ -51,6 +64,7 @@
             android:exported="false"
             android:label="@string/titulo_jugadores"
             android:parentActivityName=".controller.EquipoDetalleActivity" />
+
         <activity
             android:name=".controller.CanchasActivity"
             android:label="@string/titulo_canchas"
@@ -64,6 +78,21 @@
         <activity
             android:name=".controller.TablaPosicionesActivity"
             android:label="@string/titulo_tabla"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.EventosActivity"
+            android:label="@string/titulo_eventos"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.EstadisticasActivity"
+            android:label="@string/titulo_estadisticas"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.SancionesActivity"
+            android:label="@string/titulo_sanciones"
             android:parentActivityName=".controller.MainActivity" />
 
     </application>

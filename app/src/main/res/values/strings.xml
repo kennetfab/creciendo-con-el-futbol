@@ -197,9 +197,78 @@
     <string name="col_gc">GC</string>
     <string name="col_dg">DG</string>
     <string name="col_pts">Pts</string>
+
     <!-- CRUD campeonato -->
     <string name="btn_actualizar_campeonato">Actualizar campeonato</string>
     <string name="msg_campeonato_actualizado">Campeonato actualizado</string>
     <string name="msg_sin_campeonatos">Aún no hay campeonatos registrados</string>
+
+    <!-- Acceso -->
+    <string name="titulo_login">Iniciar sesión</string>
+    <string name="hint_usuario">Usuario</string>
+    <string name="hint_clave">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_consulta_publica">Consulta pública (sin iniciar sesión)</string>
+    <string name="ayuda_login">Datos de prueba: admin / admin123 o delegado / delegado123</string>
+    <string name="msg_credenciales_invalidas">Usuario o contraseña incorrectos</string>
+    <string name="msg_bienvenida">Sesión: %1$s (%2$s)</string>
+    <string name="msg_sin_permiso">No tienes permiso para abrir esta pantalla</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Consulta pública -->
+    <string name="titulo_consulta_publica">Consulta pública</string>
+    <string name="cabecera_tabla">TABLA DE POSICIONES</string>
+    <string name="cabecera_partidos">PARTIDOS</string>
+    <string name="fila_publica_tabla">%1$d. %2$s · %3$d pts · PJ %4$d · DG %5$d</string>
+    <string name="msg_sin_datos_publicos">Aún no hay datos para mostrar</string>
+
+    <!-- Eventos -->
+    <string name="menu_eventos">Eventos de partido</string>
+    <string name="btn_eventos">Eventos de partido</string>
+    <string name="titulo_eventos">Eventos de partido</string>
+    <string name="label_partido">Partido</string>
+    <string name="label_jugador">Jugador</string>
+    <string name="label_tipo_evento">Tipo de evento</string>
+    <string name="hint_minuto">Minuto (1 a 120)</string>
+    <string name="btn_guardar_evento">Guardar evento</string>
+    <string name="titulo_lista_eventos">Eventos del partido</string>
+    <string name="msg_sin_eventos">Este partido aún no tiene eventos</string>
+    <string name="msg_sin_partidos_jugados">Registra primero el resultado de algún partido</string>
+    <string name="msg_evento_guardado">Evento registrado</string>
+    <string name="msg_evento_eliminado">Evento eliminado</string>
+    <string name="dialogo_eliminar_evento_titulo">Eliminar evento</string>
+    <string name="dialogo_eliminar_evento_mensaje">¿Eliminar este evento de %1$s?</string>
+    <string name="partido_resumen">%1$s vs %2$s · %3$s %4$s</string>
+    <string name="evento_linea">%1$d\' · %2$s · %3$s</string>
+    <string name="evento_gol">Gol</string>
+    <string name="evento_amarilla">Tarjeta amarilla</string>
+    <string name="evento_roja">Tarjeta roja</string>
+    <string-array name="tipos_evento">
+        <item>Gol</item>
+        <item>Tarjeta amarilla</item>
+        <item>Tarjeta roja</item>
+    </string-array>
+
+    <!-- Estadísticas -->
+    <string name="menu_estadisticas">Estadísticas</string>
+    <string name="btn_estadisticas">Estadísticas de jugadores</string>
+    <string name="titulo_estadisticas">Estadísticas de jugadores</string>
+    <string name="msg_sin_jugadores_estadisticas">Aún no hay jugadores registrados</string>
+    <string name="estadistica_linea1">%1$d. %2$s (%3$s)</string>
+    <string name="estadistica_linea2">Goles: %1$d · Amarillas: %2$d · Rojas: %3$d · Partidos: %4$d</string>
+
+    <!-- Sanciones -->
+    <string name="menu_sanciones">Sanciones</string>
+    <string name="btn_sanciones">Sanciones</string>
+    <string name="titulo_sanciones">Sanciones vigentes</string>
+    <string name="ayuda_sanciones">Roja: 1 partido de suspensión. Tres amarillas acumuladas: 1 partido de suspensión.</string>
+    <string name="msg_sin_sanciones">No hay jugadores suspendidos</string>
+    <string name="sancion_linea">%1$s (%2$s): suspendido para su próximo partido</string>
+
+    <!-- Notificaciones -->
+    <string name="canal_partidos">Partidos programados</string>
+    <string name="notif_titulo">Nuevo partido programado</string>
+    <string name="notif_texto">%1$s vs %2$s · %3$s %4$s</string>
 
 </resources>
